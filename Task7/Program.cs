@@ -51,7 +51,7 @@ class Program
 
         Console.WriteLine("=====================================================================");
 
-        // 2-бөлім: Топ нөмірі бойынша өсу ретімен көпіршікті сұрыптау (Bubble Sort)
+        // Топ нөмірі бойынша өсу ретімен көпіршікті сұрыптау (Bubble Sort)
         for (int i = 0; i < students.Length - 1; i++)
         {
             for (int j = 0; j < students.Length - i - 1; j++)
@@ -77,5 +77,31 @@ class Program
         }
 
         Console.WriteLine("=====================================================================");
+
+        // Іздеу: орта баллы 4,0-ден жоғары студенттер
+        Console.WriteLine("\nОрта баллы 4,0-ден жоғары студенттер:");
+        bool found = false;
+
+        for (int i = 0; i < students.Length; i++)
+        {
+            int sum = 0;
+            for (int j = 0; j < students[i].Grades.Length; j++)
+            {
+                sum += students[i].Grades[j];
+            }
+
+            double average = (double)sum / students[i].Grades.Length;
+
+            if (average > 4.0)
+            {
+                Console.WriteLine($"- {students[i].FullName} (Топ: {students[i].GroupNumber}) — орта балл: {average:F1}");
+                found = true;
+            }
+        }
+
+        if (!found)
+        {
+            Console.WriteLine("табылмады");
+        }
     }
 }
